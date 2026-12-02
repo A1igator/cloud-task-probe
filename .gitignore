@@ -1,2 +1,4 @@
 node_modules/
 .probe-local-marker
+results/
+package-lock.json

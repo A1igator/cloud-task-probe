@@ -182,7 +182,30 @@ function tick() {
 }
 function note(text) { withRun((run) => { run.notes.push({ at: now(), text: String(text || '').slice(0, 500) }); }); console.log('noted'); }
 
-const [mode, arg] = process.argv.slice(2);
+// Short lines (under about 350 characters each), because the run log cuts long tool output.
+function summary(what, which) {
+  const r = current(load());
+  const cut = (s) => String(s).slice(0, 340);
+  if (what === 'env') {
+    const m = Object.entries(r.markersFound || {}).map(([k, v]) => `${path.basename(k)}=${v ? `found(${v})` : 'none'}`).join(' ');
+    return console.log(cut(`node ${r.node} cpus ${r.cpus} mem ${r.memGb}GB chrome ${r.chromeVersion} proxy ${Object.keys(r.proxyEnv || {}).join(',')} markers ${m}`));
+  }
+  const n = (r.net || [])[Number(which || 0)];
+  if (what === 'fetch') return console.log(n ? cut(`${n.tag}: ` + Object.entries(n.fetch).map(([k, v]) => `${k}=${v.status ?? v.error}`).join(' ')) : 'no net entry');
+  if (what === 'curl') return console.log(n ? cut('curl: ' + Object.entries(n.curl).map(([k, v]) => `${k}=${v}`).join(' ')) : 'no net entry');
+  if (what === 'wss') return console.log(n ? cut('wss: ' + Object.entries(n.wss).map(([k, v]) => `${k.replace('wss://', '')}=${v.echoed ? 'ok' : v.error}`).join(' ') + ` ip=${n.publicIp || '-'}`) : 'no net entry');
+  if (what === 'browser') {
+    const b = r.browser || {};
+    if (b.error) return console.log(cut(`browser error: ${b.error}`));
+    const rows = Object.entries(b.pages || {}).filter(([k]) => k.endsWith(`_${which || 'direct'}`));
+    return console.log(cut(`${which || 'direct'} launchMs=${b[`launchMs_${which || 'direct'}`] ?? '-'} ` + rows.map(([k, v]) => `${k.split('_')[0]} st=${v.status ?? '-'} wall=${v.botWall ? 'Y' : 'n'} cap=${(v.captchaFrames || []).length}/${(v.captchaScripts || []).length} in=${v.inputs ?? '-'} ms=${v.ms}${v.error ? ` err=${v.error.slice(0, 70)}` : ''}`).join(' | ')));
+  }
+  if (what === 'ticks') return console.log(cut('ticks: ' + (r.ticks || []).map((t) => `${t.n}@${t.minutesSinceStart}m`).join(' ')));
+  console.log('summary env|fetch <i>|curl <i>|wss <i>|browser direct|proxy|ticks');
+}
+
+const [mode, arg, arg2] = process.argv.slice(2);
+if (mode === 'summary') { summary(arg, arg2); process.exit(0); }
 if (mode === 'start') start();
 else if (mode === 'net') await net(arg);
 else if (mode === 'browser') await browser();
