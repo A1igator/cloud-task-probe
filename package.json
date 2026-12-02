@@ -1,0 +1,9 @@
+{
+  "name": "cloud-task-probe",
+  "private": true,
+  "type": "module",
+  "description": "Checks what a Claude Code cloud scheduled task can reach and run. Reads public pages only; never submits a form.",
+  "dependencies": {
+    "playwright-core": "^1.58.0"
+  }
+}
