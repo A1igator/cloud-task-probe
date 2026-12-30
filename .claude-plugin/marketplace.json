@@ -1,0 +1,16 @@
+{
+ "name": "scout-mkt",
+ "owner": {
+  "name": "tester"
+ },
+ "plugins": [
+  {
+   "name": "aa",
+   "source": "./plugins/aa"
+  },
+  {
+   "name": "bb",
+   "source": "./plugins/bb"
+  }
+ ]
+}
