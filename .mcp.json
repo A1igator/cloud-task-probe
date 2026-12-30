@@ -1,5 +1,0 @@
-{
-  "mcpServers": {
-    "eververb": { "command": "node", "args": ["${CLAUDE_PROJECT_DIR:-.}/mcp/eververb.mjs"] }
-  }
-}

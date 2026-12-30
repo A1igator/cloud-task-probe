@@ -1,5 +1,0 @@
-{
-  "name": "tide-probe",
-  "owner": { "name": "probe" },
-  "plugins": [{ "name": "tidekit", "source": "./tidekit", "description": "Test plugin: one local server and one skill." }]
-}
