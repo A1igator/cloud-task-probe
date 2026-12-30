@@ -1,0 +1,13 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [{ "type": "command", "command": "echo 'MARK hook ran: QUARTZ-5'" }] }
+    ]
+  },
+  "extraKnownMarketplaces": {
+    "tide-probe": {
+      "source": { "source": "github", "repo": "A1igator/cloud-task-probe", "ref": "claude/project-test" }
+    }
+  },
+  "enabledPlugins": { "tidekit@tide-probe": true }
+}
